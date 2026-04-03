@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Magic Barber - Coiffure moderne à Sétif, Algérie">
+    <title>Magic Barber - Coiffure Moderne à Sétif</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* MAGIC BARBER - Modern Barbershop Website */
+/* Design: Dark theme with gold accents */
+/* Color Palette: Black, White, Gold, Dark Gray */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-black: #0a0a0a;
+    --secondary-black: #1a1a1a;
+    --accent-gold: #d4a574;
+    --accent-light-gold: #e8d5c4;
+    --text-white: #ffffff;
+    --text-gray: #b0b0b0;
+    --accent-mint: #2d9d78;
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.4);
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-white);
+    background-color: var(--primary-black);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========== NAVIGATION ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: var(--shadow-light);
+    border-bottom: 1px solid var(--accent-gold);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.logo h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-weight: 500;
+    font-size: 14px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-gold);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent-gold);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--accent-gold);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+    margin-top: 70px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 26, 26, 0.7) 100%);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 800px;
+    padding: 40px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    font-size: 24px;
+    color: var(--text-white);
+    margin-bottom: 20px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.hero-description {
+    font-size: 16px;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========== CTA BUTTON ========== */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 35px;
+
+background: linear-gradient(135deg, var(--accent-gold), var(--accent-light-gold));
+    color: var(--primary-black);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(212, 165, 116, 0.4);
+    background: linear-gradient(135deg, var(--accent-light-gold), var(--accent-gold));
+}
+
+.cta-button.large {
+    padding: 16px 45px;
+    font-size: 16px;
+}
+
+.cta-button.primary {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-light-gold));
+    color: var(--primary-black);
+}
+
+.cta-button.primary:hover {
+    box-shadow: 0 15px 50px rgba(212, 165, 116, 0.4);
+    background: linear-gradient(135deg, var(--accent-light-gold), var(--accent-gold));
+}
+
+/* ========== SERVICES SECTION ========== */
+.services {
+    padding: 100px 0;
+    background: var(--primary-black);
+    position: relative;
+}
+
+.services::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--accent-gold);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 80px;
+}
+
+.service-card {
+    background: linear-gradient(135deg, var(--secondary-black) 0%, rgba(212, 165, 116, 0.05) 100%);
+    padding: 40px;
+    border-radius: 10px;
+    border: 1px solid #3a3a3a;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent-gold);
+    background: linear-gradient(135deg, var(--secondary-black) 0%, rgba(212, 165, 116, 0.1) 100%);
+}
+
+.service-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+    opacity: 0.3;
+}
+
+.service-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    color: var(--text-white);
+    margin-bottom: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.service-card p {
+    color: var(--text-gray);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.service-price {
+    display: block;
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 20px;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* ========== GALLERY SECTION ========== */
+.gallery {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+    position: relative;
+}
+
+.gallery::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+.gallery-subtitle {
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 16px;
+    margin-bottom: 60px;
+    font-weight: 300;
+}
+
+.gallery-grid {
+    display: grid;
+
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 60px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    aspect-ratio: 1;
+    cursor: pointer;
+    border: 1px solid #3a3a3a;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+    border-color: var(--accent-gold);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay p {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* ========== CONTACT SECTION ========== */
+.contact {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--secondary-black) 0%, var(--primary-black) 100%);
+    position: relative;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    align-items: center;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.info-card {
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.05) 0%, transparent 100%);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #3a3a3a;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent-gold);
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.1) 0%, transparent 100%);
+}
+
+.info-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.info-card p,
+.whatsapp-link {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+.whatsapp-link {
+    text-decoration: none;
+    color: var(--accent-gold);
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.whatsapp-link:hover {
+    color: var(--accent-light-gold);
+    transform: scale(1.05);
+}
+
+.cta-section {
+    background: linear-gradient(135deg, var(--secondary-black) 0%, rgba(212, 165, 116, 0.05) 100%);
+    padding: 50px;
+    border-radius: 10px;
+    border: 1px solid #3a3a3a;
+    text-align: center;
+}
+
+.cta-section h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-white);
+    margin-bottom: 30px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: var(--primary-black);
+    color: var(--text-gray);
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid #3a3a3a;
+}
+
+.footer p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.footer a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer a:hover {
+    color: var(--accent-light-gold);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+
+    .services-grid,
+    .gallery-grid,
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .cta-button {
+
+width: 100%;
+        justify-content: center;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-container {
+        height: 60px;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    .hero {
+        margin-top: 60px;
+        min-height: 80vh;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .services {
+        padding: 60px 0;
+    }
+
+    .gallery {
+        padding: 60px 0;
+    }
+
+    .contact {
+        padding: 60px 0;
+    }
+
+    .footer {
+        padding: 30px 0;
+    }
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.service-card {
+    animation: slideIn 0.6s ease-out;
+}
+
+.gallery-item {
+    animation: slideIn 0.6s ease-out;
+}
+
+</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">✂️</span>
+                <h1>Magic Barber</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Accueil</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#gallery" class="nav-link">Galerie</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310419663032578553/huT3XaYuR8duJfS453Hvs2/magic-barber-modern-hero-bg-6nh2kyrHEfB4GT48dskWK5.webp')"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">MAGIC BARBER</h2>
+            <p class="hero-subtitle">Coiffures Modernes à Sétif</p>
+            <p class="hero-description">Expertise, Style & Professionnalisme</p>
+            <a href="#contact" class="cta-button primary">
+                <span>📱</span> Réserver Maintenant
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <h3>Coupe de Cheveux</h3>
+                    <p>Coupe moderne avec finitions précises et style personnalisé</p>
+                    <div class="service-price">1000 DA</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <h3>Barbe</h3>
+                    <p>Taille et entretien de la barbe avec produits premium</p>
+                    <div class="service-price">500 DA</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <h3>Forfait Complet</h3>
+                    <p>Coupe + Barbe + Finitions pour un look complet</p>
+                    <div class="service-price">1500 DA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Notre Galerie</h2>
+            <p class="gallery-subtitle">Découvrez nos créations</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663032578553/huT3XaYuR8duJfS453Hvs2/magic-barber-haircut-1-2sqKJDqCWZDMhNQgYvocY9.webp" alt="Coupe Fade Moderne">
+                    <div class="gallery-overlay">
+                        <p>Fade Moderne</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663032578553/huT3XaYuR8duJfS453Hvs2/magic-barber-haircut-2-PoWZmprQGwhDsr6dtnsaAY.webp" alt="Coupe Texturée">
+                    <div class="gallery-overlay"><p>Coupe Texturée</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663032578553/huT3XaYuR8duJfS453Hvs2/magic-barber-haircut-3-7UQyJFDBPAxr86SXHZx6wz.webp" alt="Pompadour Style">
+                    <div class="gallery-overlay">
+                        <p>Pompadour Style</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <h3>Localisation</h3>
+                        <p>Sétif, Algérie</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📱</div>
+                        <h3>WhatsApp</h3>
+                        <a href="https://wa.me/213662423448?text=Bonjour%20Magic%20Barber%2C%20je%20voudrais%20prendre%20rendez-vous" target="_blank" class="whatsapp-link">+213 662 423 448</a>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⏰</div>
+                        <h3>Horaires</h3>
+                        <p>Lun - Dim: 09h - 21h</p>
+                    </div>
+                </div>
+                <div class="cta-section">
+                    <h3>Prêt à changer de look ?</h3>
+                    <a href="https://wa.me/213662423448?text=Bonjour%20Magic%20Barber%2C%20je%20voudrais%20prendre%20rendez-vous" target="_blank" class="cta-button large">
+                        <span>💬</span> Réserver sur WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Magic Barber. Tous droits réservés.</p>
+            <p>Sétif, Algérie | Contact: <a href="https://wa.me/213662423448" target="_blank">+213 662 423 448</a></p>
+        </div>
+    </footer>
+
+    <script>
+// MAGIC BARBER - JavaScript Interactions
+// Modern barbershop website with smooth interactions
+
+document.addEventListener('DOMContentLoaded', function() {
+    // ========== MOBILE MENU TOGGLE ==========
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    if (hamburger) {
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+    }
+
+    // Close menu when link is clicked
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            navMenu.classList.remove('active');
+            if (hamburger) hamburger.classList.remove('active');
+        });
+    });
+
+    // ========== SMOOTH SCROLL ==========
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    // ========== ACTIVE NAV LINK ON SCROLL ==========
+    window.addEventListener('scroll', function() {
+        let current = '';
+        const sections = document.querySelectorAll('section');
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollY >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // ========== SCROLL ANIMATIONS ==========
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe service cards
+    document.querySelectorAll('.service-card').forEach(card => {
+        card.style.opacity = '0';
+        observer.observe(card);
+    });
+
+    // Observe gallery items
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.style.opacity = '0';
+        observer.observe(item);
+    });
+
+    // Observe info cards
+    document.querySelectorAll('.info-card').forEach(card => {
+        card.style.opacity = '0';
+        observer.observe(card);
+    });
+
+    // ========== ADD MOBILE MENU STYLES ==========
+    const style = document.createElement('style');
+    style.textContent = `
+        .nav-menu.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.98);
+            padding: 20px 0;
+            gap: 0;
+            z-index: 999;
+            animation: slideDown 0.3s ease;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        
+        .nav-menu.active .nav-link {
+            display: block;
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+
+transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // ========== PARALLAX EFFECT ==========
+    window.addEventListener('scroll', function() {
+        const heroBackground = document.querySelector('.hero-background');
+        if (heroBackground) {
+            const scrollPosition = window.scrollY;
+            heroBackground.style.transform = translateY(${scrollPosition * 0.5}px);
+        }
+    });
+
+    // ========== SMOOTH TRANSITIONS ==========
+    document.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A' && e.target.getAttribute('href').startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(e.target.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+
+    console.log('✂️ Magic Barber - Site loaded successfully!');
+});
+
+// ========== PAGE LOAD ANIMATION ==========
+window.addEventListener('load', function() {
+    document.body.style.opacity = '1';
+});
+    
+    </script>
+</body>
+</html>
